@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Anatomía</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* CONTENEDOR */
+        .zoom-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* IMAGEN */
+        .imagen-anatomia {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        /* ZOOM AL HACER CLICK */
+        .imagen-anatomia:active {
+            transform: scale(1.8);
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Anatomía de la Columna Vertebral</h1>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="anatomia.html">Anatomía</a>
+  <a href="funciones.html">Funciones</a>
+  <a href="enfermedades.html">Enfermedades</a>
+  <a href="cuidados.html">Cuidados</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="zona_interactiva.html">Zona Interactiva</a>
+  
+</nav>
+
+<section class="container">
+    <h2>Partes principales</h2>
+
+    <p><strong>Cervical:</strong> Está formada por 7 vértebras y se encarga de soportar la cabeza, permitiendo movimientos como girar e inclinar el cuello.</p>
+    <p><strong>Torácica:</strong> Compuesta por 12 vértebras, se conecta con las costillas y forma parte de la caja torácica, protegiendo órganos vitales.</p>
+    <p><strong>Lumbar:</strong> Formada por 5 vértebras, soporta la mayor parte del peso corporal y permite movimientos de flexión y extensión.</p>
+    <p><strong>Sacro:</strong> Estructura formada por la fusión de 5 vértebras, que une la columna vertebral con la pelvis y proporciona estabilidad.</p>
+    <p><strong>Cóccix:</strong> Parte final de la columna, compuesta por aproximadamente 4 vértebras fusionadas, que contribuye al soporte y equilibrio del cuerpo.</p>
+
+    <p>
+        La columna vertebral está compuesta inicialmente por 33 vértebras, aunque en el adulto se reducen a 26 debido a la fusión de algunas de ellas. Entre cada vértebra se encuentran los discos intervertebrales, que actúan como amortiguadores y permiten la flexibilidad de la columna.
+    </p>
+
+    <p>
+        Además, cada vértebra presenta estructuras como el cuerpo vertebral, que soporta el peso, y el arco vertebral, que protege la médula espinal. En conjunto, estas características permiten que la columna sea resistente, flexible y capaz de proteger el sistema nervioso.
+    </p>
+
+    <!-- IMAGEN CON ZOOM -->
+    <div class="zoom-container">
+        <img class="imagen-anatomia"
+             src="https://m.media-amazon.com/images/I/81LcpPiwvvL._AC_SY606_.jpg"
+             alt="Anatomía de la columna">
+    </div>
+
+</section>
+
+<footer>
+   <p>Proyecto educativo de anatomía 2025-2026 © copyright creado por Sebastian Moreno y su grupo </p>
+</footer>
+
+</body>
+</html>

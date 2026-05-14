@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Columna Interactiva PRO</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  overflow: hidden;
+}
+
+/* MENÚ */
+nav {
+  background: #34495e;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  padding: 8px 12px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: #1abc9c;
+  border-radius: 5px;
+}
+
+/* TÍTULO */
+.main-title {
+  text-align: center;
+  font-size: 26px;
+  margin-top: 15px;
+  color: #e2e8f0;
+  letter-spacing: 1px;
+}
+
+/* APP */
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 120px);
+  gap: 60px;
+}
+
+.spine-container {
+  position: relative;
+  width: 320px;
+  transition: transform 0.5s ease;
+}
+
+.center { transform: translateX(0); }
+.left { transform: translateX(-120px); }
+
+.spine-img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.zone {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.cervical { top: 8%; height: 18%; }
+.toracica { top: 28%; height: 22%; }
+.lumbar   { top: 52%; height: 20%; }
+.sacro    { top: 72%; height: 12%; }
+.coxis    { top: 86%; height: 10%; }
+
+.zone:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.info {
+  max-width: 380px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: 0.4s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ -->
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="anatomia.html">Anatomía</a>
+  <a href="funciones.html">Funciones</a>
+  <a href="enfermedades.html">Enfermedades</a>
+  <a href="cuidados.html">Cuidados</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="zona_interactiva.html">Zona Interactiva</a>
+</nav>
+
+<!-- TÍTULO -->
+<h1 class="main-title">Columna Vertebral: Estructura y Función General</h1>
+
+<div class="app">
+
+  <!-- IMAGEN -->
+  <div class="spine-container center" id="spine">
+
+    <img class="spine-img" src="img/todolisto.png" alt="columna">
+
+    <div class="zone cervical" onclick="toggle('cervical', this)"></div>
+    <div class="zone toracica" onclick="toggle('toracica', this)"></div>
+    <div class="zone lumbar" onclick="toggle('lumbar', this)"></div>
+    <div class="zone sacro" onclick="toggle('sacro', this)"></div>
+    <div class="zone coxis" onclick="toggle('coxis', this)"></div>
+
+  </div>
+
+  <!-- INFO -->
+  <div class="info" id="info"></div>
+
+</div>
+
+<script>
+
+let activePart = null;
+
+const data = {
+
+  cervical: [
+    "CERVICAL (C1 - C7)",
+    "• Formada por 7 vértebras (C1–C7)\n• Sostiene el cráneo y permite el movimiento del cuello\n• C1 (Atlas) permite el movimiento de “sí”\n• C2 (Axis) permite el movimiento de “no”\n• Alta flexibilidad en todas direcciones\n• Protege el inicio de la médula espinal\n• Permite el paso de nervios hacia cabeza, cuello y brazos\n• Zona muy vulnerable a lesiones como latigazo cervical\n• Puede sufrir hernias discales cervicales\n• Fundamental para la postura y el equilibrio de la cabeza"
+  ],
+
+  toracica: [
+    "TORÁCICA (T1 - T12)",
+    "• Formada por 12 vértebras (T1–T12)\n• Se articula con las costillas\n• Forma la caja torácica\n• Protege corazón, pulmones y grandes vasos\n• Menor movilidad para dar estabilidad\n• Participa en la respiración\n• Soporta presión del torso superior\n• Mantiene la postura corporal\n• Menos propensa a lesiones\n• Importante para la estabilidad del cuerpo"
+  ],
+
+  lumbar: [
+    "LUMBAR (L1 - L5)",
+    "• 5 vértebras grandes y resistentes\n• Soporta la mayor parte del peso del cuerpo\n• Permite flexión, extensión e inclinación\n• Zona clave del tronco inferior\n• Alta actividad en movimientos diarios\n• Frecuente dolor lumbar (lumbalgia)\n• Riesgo de hernias discales\n• Afectada por malas posturas\n• Zona de mayor carga mecánica\n• Fundamental para el equilibrio"
+  ],
+
+  sacro: [
+    "SACRO",
+    "• Hueso formado por vértebras fusionadas\n• Conecta columna con pelvis\n• Transfiere peso a las piernas\n• Base estructural del cuerpo\n• Permite estabilidad al caminar\n• Protege nervios hacia piernas\n• Importante en la pelvis\n• Distribuye carga corporal\n• Relacionado con el movimiento de cadera\n• Clave para el equilibrio"
+  ],
+
+  coxis: [
+    "COXIS",
+    "• Parte final de la columna\n• Vértebras fusionadas\n• Vestigio evolutivo de cola\n• Inserción de músculos del suelo pélvico\n• Ayuda al sentarse\n• Soporta presión corporal\n• Participa en el equilibrio\n• Refuerzo de ligamentos pélvicos\n• Puede lesionarse por caídas\n• Soporte estructural menor"
+  ]
+
+};
+
+function clearZones() {
+  document.querySelectorAll(".zone").forEach(z => {
+    z.style.background = "transparent";
+  });
+}
+
+function reset() {
+  const spine = document.getElementById("spine");
+  const info = document.getElementById("info");
+
+  activePart = null;
+
+  spine.classList.remove("left");
+  spine.classList.add("center");
+
+  info.classList.remove("show");
+  info.innerHTML = "";
+
+  clearZones();
+}
+
+function toggle(part, element) {
+
+  if (activePart === part) {
+    reset();
+    return;
+  }
+
+  activePart = part;
+
+  const spine = document.getElementById("spine");
+  const info = document.getElementById("info");
+
+  spine.classList.add("left");
+
+  clearZones();
+
+  const colors = {
+    cervical: "rgba(59,130,246,0.35)",
+    toracica: "rgba(34,197,94,0.35)",
+    lumbar: "rgba(245,158,11,0.35)",
+    sacro: "rgba(239,68,68,0.35)",
+    coxis: "rgba(148,163,184,0.35)"
+  };
+
+  element.style.background = colors[part];
+
+  info.classList.add("show");
+
+  info.innerHTML = `
+    <div class="title">${data[part][0]}</div>
+    <div class="text">${data[part][1]}</div>
+  `;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cuidados</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* CONTENEDOR */
+        .zoom-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* IMAGEN */
+        .imagen-cuidados {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        /* ZOOM AL HACER CLICK */
+        .imagen-cuidados:active {
+            transform: scale(1.8);
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Cuidados de la Columna</h1>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="anatomia.html">Anatomía</a>
+  <a href="funciones.html">Funciones</a>
+  <a href="enfermedades.html">Enfermedades</a>
+  <a href="cuidados.html">Cuidados</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="zona_interactiva.html">Zona Interactiva</a>
+
+</nav>
+
+<section class="container">
+    <h2>Consejos para una columna sana</h2>
+
+    <ul>
+        <li>Mantener una buena postura al sentarse, estar de pie o caminar.</li>
+        <li>Realizar ejercicio regularmente para fortalecer la espalda.</li>
+        <li>Levantar objetos doblando las rodillas, no la espalda.</li>
+        <li>Usar sillas ergonómicas con soporte lumbar.</li>
+        <li>Dormir con un colchón firme y buena almohada.</li>
+        <li>Evitar estar mucho tiempo en la misma posición.</li>
+        <li>Mantener un peso adecuado.</li>
+    </ul>
+
+    <!-- IMAGEN CON ZOOM -->
+    <div class="zoom-container">
+        <img class="imagen-cuidados"
+             src="https://th.bing.com/th/id/OIP.kY6JinQi5NQfqu7sXGzaGAHaEb?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+             alt="Cuidados de la columna">
+    </div>
+
+</section>
+
+<footer>
+    <p>Proyecto educativo de anatomía 2025-2026 © copyright creado por Sebastian Moreno y su grupo </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Curiosidades</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* CONTENEDOR */
+        .zoom-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* IMAGEN */
+        .imagen-curiosidades {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        /* ZOOM AL HACER CLICK */
+        .imagen-curiosidades:active {
+            transform: scale(1.8);
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Curiosidades</h1>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="anatomia.html">Anatomía</a>
+  <a href="funciones.html">Funciones</a>
+  <a href="enfermedades.html">Enfermedades</a>
+  <a href="cuidados.html">Cuidados</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="zona_interactiva.html">Zona Interactiva</a>
+ 
+</nav>
+<section class="container">
+    <h2>Datos interesantes</h2>
+
+    <ul>
+        <li>La columna vertebral está formada inicialmente por 33 vértebras, aunque en adultos se reducen a 26.</li>
+        <li>Es flexible pero muy resistente, capaz de soportar el peso del cuerpo.</li>
+        <li>Protege la médula espinal, parte clave del sistema nervioso.</li>
+        <li>Permite mantenernos de pie gracias a sus curvaturas naturales.</li>
+        <li>Los discos intervertebrales representan aproximadamente el 25% de su altura.</li>
+        <li>Se divide en cinco regiones: cervical, torácica, lumbar, sacra y coccígea.</li>
+    </ul>
+
+    <!-- IMAGEN CON ZOOM -->
+    <div class="zoom-container">
+        <img class="imagen-curiosidades"
+             src="https://image.slidesharecdn.com/anatomiadecolumna-190507150350/75/Anatomia-de-columna-1-2048.jpg"
+             alt="Anatomía de la columna vertebral">
+    </div>
+
+</section>
+
+<footer>
+    <p>Proyecto educativo de anatomía 2025-2026 © copyright creado por Sebastian Moreno y su grupo </p>
+</footer>
+
+</body>
+</html>

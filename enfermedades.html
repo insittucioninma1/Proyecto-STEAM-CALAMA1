@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Enfermedades</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* CONTENEDOR */
+        .zoom-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* IMAGEN */
+        .imagen-enfermedades {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        /* ZOOM AL HACER CLICK */
+        .imagen-enfermedades:active {
+            transform: scale(1.8);
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Enfermedades de la Columna</h1>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="anatomia.html">Anatomía</a>
+  <a href="funciones.html">Funciones</a>
+  <a href="enfermedades.html">Enfermedades</a>
+  <a href="cuidados.html">Cuidados</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="zona_interactiva.html">Zona Interactiva</a>
+  
+</nav>
+<section class="container">
+    <h2>Problemas comunes</h2>
+
+    <ul>
+        <li><strong>Escoliosis:</strong> Curvatura anormal de la columna vertebral que puede afectar la postura.</li>
+        <li><strong>Hernia discal:</strong> Un disco se desplaza y presiona nervios causando dolor.</li>
+        <li><strong>Osteoporosis:</strong> Debilitamiento de los huesos que aumenta el riesgo de fracturas.</li>
+        <li><strong>Lumbalgia:</strong> Dolor en la zona baja de la espalda por malas posturas o esfuerzo.</li>
+    </ul>
+
+    <!-- IMAGEN CON ZOOM -->
+    <div class="zoom-container">
+        <img class="imagen-enfermedades"
+             src="https://ortosureste.es/wp-content/uploads/2018/11/posiciones-columna-vertebral.jpg"
+             alt="Posiciones de la columna vertebral">
+    </div>
+
+</section>
+
+<footer>
+    <p>Proyecto educativo de anatomía 2025-2026 © copyright creado por Sebastian Moreno y su grupo </p>
+</footer>
+
+</body>
+</html>

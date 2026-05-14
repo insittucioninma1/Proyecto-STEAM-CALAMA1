@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Funciones</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* CONTENEDOR */
+        .zoom-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* IMAGEN */
+        .imagen-funciones {
+            max-width: 350px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        /* ZOOM AL HACER CLICK */
+        .imagen-funciones:active {
+            transform: scale(1.8);
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Funciones de la Columna Vertebral</h1>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="anatomia.html">Anatomía</a>
+  <a href="funciones.html">Funciones</a>
+  <a href="enfermedades.html">Enfermedades</a>
+  <a href="cuidados.html">Cuidados</a>
+  <a href="curiosidades.html">Curiosidades</a>
+  <a href="zona_interactiva.html">Zona Interactiva</a>
+ 
+</nav>
+
+<section class="container">
+    <h2>Funciones principales</h2>
+
+    <ul>
+        <li>Sostener el cuerpo humano, proporcionando soporte estructural y permitiendo mantener la postura erguida.</li>
+        <li>Proteger la médula espinal, resguardando esta importante estructura del sistema nervioso dentro del canal vertebral.</li>
+        <li>Permitir movimientos como girar, inclinarse y flexionarse.</li>
+        <li>Mantener el equilibrio corporal mediante sus curvaturas naturales.</li>
+        <li>Absorber impactos al caminar, correr o saltar.</li>
+        <li>Proporcionar flexibilidad y movilidad al cuerpo.</li>
+    </ul>
+
+    <!-- IMAGEN CON ZOOM -->
+    <div class="zoom-container">
+        <img class="imagen-funciones"
+             src="https://th.bing.com/th/id/OIP._7fHs8El1ZGc_2zy6-bmPgHaEY?w=287&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+             alt="Funciones de la columna">
+    </div>
+
+</section>
+
+<footer>
+   <p>Proyecto educativo de anatomía 2025-2026 © copyright creado por Sebastian Moreno y su grupo </p>
+</footer>
+
+</body>
+</html>
